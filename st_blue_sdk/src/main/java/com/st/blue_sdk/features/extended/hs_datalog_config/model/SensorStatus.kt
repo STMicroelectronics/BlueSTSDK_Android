@@ -7,9 +7,11 @@
  */
 package com.st.blue_sdk.features.extended.hs_datalog_config.model
 
+import androidx.annotation.Keep
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+@Keep
 @Serializable
 data class SensorStatus(
     @SerialName("subSensorStatus") var subSensorStatusList: List<SubSensorStatus>,

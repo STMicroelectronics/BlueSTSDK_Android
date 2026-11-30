@@ -7,12 +7,14 @@
  */
 package com.st.blue_sdk.features.extended.hs_datalog_config
 
+import androidx.annotation.Keep
 import com.st.blue_sdk.features.FeatureField
 import com.st.blue_sdk.features.extended.hs_datalog_config.model.Device
 import com.st.blue_sdk.features.extended.hs_datalog_config.model.DeviceStatus
 import com.st.blue_sdk.logger.Loggable
 import kotlinx.serialization.Serializable
 
+@Keep
 @Serializable
 data class LogConfig(
     val device: FeatureField<Device?>,

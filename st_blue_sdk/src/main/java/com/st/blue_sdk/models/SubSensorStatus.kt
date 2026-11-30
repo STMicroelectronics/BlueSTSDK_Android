@@ -7,9 +7,11 @@
  */
 package com.st.blue_sdk.models
 
+import androidx.annotation.Keep
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+@Keep
 @Serializable
 data class SubSensorStatus(
     val isActive: Boolean,

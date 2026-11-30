@@ -7,13 +7,16 @@
  */
 package com.st.blue_sdk.features.external.stm32.network_status
 
+import androidx.annotation.Keep
 import com.st.blue_sdk.features.FeatureField
 import com.st.blue_sdk.logger.Loggable
 import kotlinx.serialization.Serializable
 
+@Keep
 @Serializable
 data class DeviceConnectionInfo(val deviceId: Byte, val isConnected: Boolean)
 
+@Keep
 @Serializable
 class NetworkStatusInfo(val connectionStatus: FeatureField<List<DeviceConnectionInfo>>) : Loggable {
 

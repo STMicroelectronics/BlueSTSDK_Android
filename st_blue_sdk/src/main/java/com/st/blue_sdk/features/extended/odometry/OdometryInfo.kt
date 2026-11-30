@@ -8,11 +8,13 @@
 package com.st.blue_sdk.features.extended.odometry
 
 import android.annotation.SuppressLint
+import androidx.annotation.Keep
 import com.st.blue_sdk.features.FeatureField
 import com.st.blue_sdk.logger.Loggable
 import kotlinx.serialization.Serializable
 
 @SuppressLint("UnsafeOptInUsageError")
+@Keep
 @Serializable
 data class OdometryInfo(
     val x: FeatureField<Float>,

@@ -9,7 +9,6 @@
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeCompiler)
-    alias(libs.plugins.kotlinAndroid)
     alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
@@ -18,14 +17,19 @@ plugins {
 
 android {
     namespace = "com.st.demo"
-    compileSdk = 37
+    //compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.st.demo"
         minSdk = 26
         targetSdk = 37
-        versionCode = 17
-        versionName = "5.3.3"
+        versionCode = 18
+        versionName = "5.3.6"
 
         vectorDrawables { useSupportLibrary = true }
 
@@ -61,6 +65,13 @@ android {
 
 configurations.all {
     exclude(group = "org.bouncycastle", module = "bcprov-jdk18on")
+}
+
+
+kotlin {
+    compilerOptions {
+        languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_4)
+    }
 }
 
 hilt {
@@ -105,5 +116,4 @@ dependencies {
     implementation(libs.androidx.material2)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
-    ksp(libs.kotlin.metadata)
 }

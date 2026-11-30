@@ -7,6 +7,7 @@
  */
 package com.st.blue_sdk.features.extended.ext_configuration
 
+import androidx.annotation.Keep
 import com.st.blue_sdk.models.Sensor
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -14,6 +15,7 @@ import kotlinx.serialization.Serializable
 /**
  * data class for reading the Configuration Commands result
  * */
+@Keep
 @Serializable
 data class ExtConfigCommandAnswers(
     @SerialName("Commands")

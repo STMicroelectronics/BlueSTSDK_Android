@@ -170,10 +170,10 @@ class GattBridgeFlow : BluetoothGattCallback(), GattBridge {
         characteristic: BluetoothGattCharacteristic,
         value: ByteArray
     ) {
-            Log.d(
-                TAG,
+        Log.d(
+            TAG,
             "Characteristic with uid ${characteristic.uuid} has changed with data ${value.contentToString()}"
-            )
+        )
         notificationFlow.tryEmit(BleNotification(characteristic, value))
     }
 

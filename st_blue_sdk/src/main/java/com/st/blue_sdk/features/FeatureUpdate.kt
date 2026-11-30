@@ -9,12 +9,14 @@
  */
 package com.st.blue_sdk.features
 
+import androidx.annotation.Keep
 import com.st.blue_sdk.board_catalog.api.serializers.DateSerializer
 import com.st.blue_sdk.logger.Loggable
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.UseSerializers
 import java.util.*
 
+@Keep
 @Serializable
 data class FeatureUpdate<T>(
     val readByte: Int,

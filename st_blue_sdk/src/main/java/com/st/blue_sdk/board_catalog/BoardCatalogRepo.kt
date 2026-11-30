@@ -30,6 +30,8 @@ interface BoardCatalogRepo {
 
     suspend fun getSensorAdapter(uniqueId: Int): Sensor?
 
+    suspend fun getAllSensorAdapter(): List<Sensor>
+
     suspend fun getFwDetailsNode(deviceId: String, bleFwId: String): BoardFirmware?
 
     suspend fun getFwCompatible(deviceId: String): List<BoardFirmware>

@@ -390,9 +390,9 @@ class CallbackBleHAL(
                             characteristic.value = chunk
                             @Suppress("DEPRECATION")
                             node.deviceGatt.writeCharacteristic(
-                            characteristic
-                        )
-                    }
+                                characteristic
+                            )
+                        }
                     }
 
                     executeAsyncBleOperation(
@@ -414,7 +414,7 @@ class CallbackBleHAL(
                             } else {
                                 @Suppress("DEPRECATION")
                                 characteristic.value = chunk
-                            node.deviceGatt.writeCharacteristic(characteristic)
+                                node.deviceGatt.writeCharacteristic(characteristic)
                             }
 
                             chunkStateFlow.tryEmit(
@@ -559,11 +559,11 @@ class CallbackBleHAL(
 
         val value = when {
             (characteristic.properties and BluetoothGattCharacteristic.PROPERTY_NOTIFY) != 0 -> {
-                    if (enabled) BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE else BluetoothGattDescriptor.DISABLE_NOTIFICATION_VALUE
+                if (enabled) BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE else BluetoothGattDescriptor.DISABLE_NOTIFICATION_VALUE
             }
 
             (characteristic.properties and BluetoothGattCharacteristic.PROPERTY_INDICATE) != 0 -> {
-                    if (enabled) BluetoothGattDescriptor.ENABLE_INDICATION_VALUE else BluetoothGattDescriptor.DISABLE_NOTIFICATION_VALUE
+                if (enabled) BluetoothGattDescriptor.ENABLE_INDICATION_VALUE else BluetoothGattDescriptor.DISABLE_NOTIFICATION_VALUE
             }
 
             else -> return false

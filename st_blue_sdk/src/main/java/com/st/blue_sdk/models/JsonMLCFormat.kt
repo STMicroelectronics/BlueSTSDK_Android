@@ -1,9 +1,12 @@
 package com.st.blue_sdk.models
 
+import android.util.Log
+import androidx.annotation.Keep
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import java.util.Locale
 
+@Keep
 @Serializable
 data class JsonMLCFormat(
     @SerialName("json_format")
@@ -111,14 +114,19 @@ data class JsonMLCFormat(
 
             if(writeDelayOperations.isNotEmpty()) {
 
-                return writeDelayOperations.map { operation ->
-                    if(operation.type == "write") {
-                        operation.address!!.removePrefix("0x") + operation.data!!.removePrefix("0x")
-                    } else {
-                        //The data for wait is not a hex value
-                        String.format(locale = Locale.getDefault(), "W%03d", operation.data!!)
-                    }
-                }.joinToString("")
+                return try {
+                    writeDelayOperations.map { operation ->
+                        if (operation.type == "write") {
+                            operation.address!!.removePrefix("0x") + operation.data!!.removePrefix("0x")
+                        } else {
+                            //The data for wait is not a hex value
+                            String.format(locale = Locale.getDefault(), "W%03d", operation.data!!)
+                        }
+                    }.joinToString("")
+                } catch (e: Exception) {
+                    Log.d("JsonMLCFormat", e.stackTraceToString())
+                    null
+                }
             }
         }
         return null
@@ -134,6 +142,7 @@ data class MLCFlowSupport(
 )
 
 
+@Keep
 @Serializable
 data class JsonMLCFormatVersion(
     @SerialName("type")
@@ -142,6 +151,7 @@ data class JsonMLCFormatVersion(
     val version: String? = null
 )
 
+@Keep
 @Serializable
 data class JsonMLCApplication(
     @SerialName("name")
@@ -150,6 +160,7 @@ data class JsonMLCApplication(
     val version: String? = null
 )
 
+@Keep
 @Serializable
 data class JsonMLCSensors(
     @SerialName("name")
@@ -162,6 +173,7 @@ data class JsonMLCSensors(
     val fifoEncodings: List<JsonMLCFifoEncodings> = listOf()
 )
 
+@Keep
 @Serializable
 data class JsonMLCConfiguration(
     @SerialName("type")
@@ -172,6 +184,7 @@ data class JsonMLCConfiguration(
     val data: String? = null
 )
 
+@Keep
 @Serializable
 data class JsonMLCOutputs(
     @SerialName("name")
@@ -190,6 +203,7 @@ data class JsonMLCOutputs(
     val results: List<JsonMLCResult> = listOf()
 )
 
+@Keep
 @Serializable
 data class JsonMLCResult(
     @SerialName("code")
@@ -199,6 +213,7 @@ data class JsonMLCResult(
 )
 
 
+@Keep
 @Serializable
 data class JsonMLCFifoEncodings(
     @SerialName("tag")

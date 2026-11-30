@@ -7,9 +7,12 @@
  */
 package com.st.blue_sdk.features.extended.hs_datalog_config.request
 
+import androidx.annotation.Keep
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+@ConsistentCopyVisibility
+@Keep
 @Serializable
 data class SubSensorStatusParam private constructor(
     @SerialName("isActive") val isActive: Boolean? = null,
@@ -69,6 +72,7 @@ data class SubSensorStatusParam private constructor(
 }
 
 @ConsistentCopyVisibility
+@Keep
 @Serializable
 data class HSDCmd private constructor(
     @SerialName("command")

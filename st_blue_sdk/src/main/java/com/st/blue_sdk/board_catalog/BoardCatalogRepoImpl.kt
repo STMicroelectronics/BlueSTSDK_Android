@@ -373,6 +373,14 @@ class BoardCatalogRepoImpl @Inject constructor(
         return cacheSensorAdapters.firstOrNull { uniqueId == it.unique_id }
     }
 
+    override suspend fun getAllSensorAdapter(): List<Sensor> {
+        if (needSync()) {
+            sync()
+        }
+        return cacheSensorAdapters
+    }
+
+
     override suspend fun getFwCompatible(deviceId: String): List<BoardFirmware> {
         if (needSync()) {
             sync()

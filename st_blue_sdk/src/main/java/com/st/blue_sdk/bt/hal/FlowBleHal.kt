@@ -396,7 +396,7 @@ class FlowBleHal(
                             ) == BluetoothStatusCodes.SUCCESS
                         } else {
                             @Suppress("DEPRECATION")
-                        characteristic.value = chunk
+                            characteristic.value = chunk
                             @Suppress("DEPRECATION")
                             node.deviceGatt.writeCharacteristic(characteristic)
                         }
@@ -561,11 +561,11 @@ class FlowBleHal(
 
         val value = when {
             (characteristic.properties and BluetoothGattCharacteristic.PROPERTY_NOTIFY) != 0 -> {
-                    if (enabled) BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE else BluetoothGattDescriptor.DISABLE_NOTIFICATION_VALUE
+                if (enabled) BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE else BluetoothGattDescriptor.DISABLE_NOTIFICATION_VALUE
             }
 
             (characteristic.properties and BluetoothGattCharacteristic.PROPERTY_INDICATE) != 0 -> {
-                    if (enabled) BluetoothGattDescriptor.ENABLE_INDICATION_VALUE else BluetoothGattDescriptor.DISABLE_NOTIFICATION_VALUE
+                if (enabled) BluetoothGattDescriptor.ENABLE_INDICATION_VALUE else BluetoothGattDescriptor.DISABLE_NOTIFICATION_VALUE
             }
 
             else -> return false

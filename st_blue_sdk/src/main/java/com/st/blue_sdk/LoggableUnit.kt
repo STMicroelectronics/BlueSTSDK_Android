@@ -7,9 +7,11 @@
  */
 package com.st.blue_sdk
 
+import androidx.annotation.Keep
 import com.st.blue_sdk.logger.Loggable
 import kotlinx.serialization.Serializable
 
+@Keep
 @Serializable
 class LoggableUnit : Loggable {
     override val logHeader: String = ""

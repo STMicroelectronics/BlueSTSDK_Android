@@ -1,8 +1,10 @@
 package com.st.blue_sdk.features.extended.scene_description.model
 
+import androidx.annotation.Keep
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+@Keep
 @Serializable
 data class SceneDescriptorData (
 //    val objects: List<Object>?,
@@ -14,6 +16,7 @@ data class SceneDescriptorData (
     val tofZones: List<List<Long>>?
 )
 
+@Keep
 @Serializable
 data class Rcode (
     @SerialName("val")
@@ -22,6 +25,7 @@ data class Rcode (
     val bb: List<Long>
 )
 
+@Keep
 @Serializable
 data class Object (
     val id: String,
@@ -29,6 +33,7 @@ data class Object (
     val bb: List<Long>
 )
 
+@Keep
 @Serializable
 data class Obstacle (
     val edge: Long? = null,

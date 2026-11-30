@@ -9,6 +9,7 @@
 
 package com.st.blue_sdk.board_catalog.models
 
+import androidx.annotation.Keep
 import com.st.blue_sdk.board_catalog.api.serializers.FirmwareMaturityTypeSerializer
 import kotlinx.serialization.UseSerializers
 
@@ -23,6 +24,8 @@ import kotlinx.serialization.Serializable
     primaryKeys = ["ble_dev_id", "ble_fw_id"],
     tableName = "board_firmware"
 )
+
+@Keep
 @Serializable
 data class BoardFirmware(
     @ColumnInfo(name = "ble_dev_id")

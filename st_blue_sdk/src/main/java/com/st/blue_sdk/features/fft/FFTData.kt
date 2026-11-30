@@ -7,12 +7,14 @@
  */
 package com.st.blue_sdk.features.fft
 
+import androidx.annotation.Keep
 import com.st.blue_sdk.features.FeatureField
 import com.st.blue_sdk.logger.Loggable
 import com.st.blue_sdk.utils.NumberConversion
 import kotlinx.serialization.Serializable
 import kotlin.math.min
 
+@Keep
 @Serializable
 class FFTData(
     val sampleCount: FeatureField<Int>,

@@ -95,6 +95,9 @@ object Boards {
 
         /** WB Boards Not yet supported */
         B_WBA5M_WPAN, //0x91
+        /** STEVAL-BCNWBCB */
+        BCNWBCB, //0x86
+
 
         /** Nucleo with STM32WB0X */
         WB0X_NUCLEO_BOARD, //0x8D
@@ -167,13 +170,14 @@ object Boards {
             Model.WBA2_NUCLEO_BOARD,
             Model.ST67W6X -> Family.WBA_FAMILY
 
-            Model.B_WBA5M_WPAN -> Family.WB_NOT_YET_SUPPORTED
+            Model.B_WBA5M_WPAN-> Family.WB_NOT_YET_SUPPORTED
 
             Model.WB0X_NUCLEO_BOARD,
             Model.GENERIC,
             Model.STEVAL_WESU1,
             Model.STEVAL_IDB008VX,
-            Model.STEVAL_BCN002V1 -> Family.OTHER_FAMILY
+            Model.STEVAL_BCN002V1,
+            Model.BCNWBCB -> Family.OTHER_FAMILY
         }
     }
 
@@ -200,6 +204,7 @@ object Boards {
                     0x11 -> Model.SENSOR_TILE_BOX_PROB
                     0x12 -> Model.STWIN_BOXB
                     0x13 -> Model.SENSOR_TILE_BOX_PROC
+                    0x14 -> Model.BCNWBCB
                     0xC3 -> Model.STEVALROBKIT
                     0xD1 -> Model.MEMSTWS2V0
                     0xD2 -> Model.MEMSNDSG
@@ -250,6 +255,7 @@ object Boards {
                     0x11 -> Model.SENSOR_TILE_BOX_PROB
                     0x12 -> Model.STWIN_BOXB
                     0x13 -> Model.SENSOR_TILE_BOX_PROC
+                    0x14 -> Model.BCNWBCB
                     0xC3 -> Model.STEVALROBKIT
                     0xD1 -> Model.MEMSTWS2V0
                     0xD2 -> Model.MEMSNDSG
@@ -277,7 +283,6 @@ object Boards {
                     0x91 -> Model.B_WBA5M_WPAN
                     0x92 -> Model.STM32WBA65I_DK1
                     0x9A -> Model.ST67W6X
-
 
                     else -> Model.GENERIC
                 }

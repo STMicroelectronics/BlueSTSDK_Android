@@ -7,12 +7,14 @@
  */
 package com.st.blue_sdk.features.battery
 
+import androidx.annotation.Keep
 import androidx.room.util.getColumnIndex
 import com.st.blue_sdk.features.FeatureField
 import com.st.blue_sdk.logger.Loggable
 import kotlinx.serialization.Serializable
 import kotlin.experimental.and
 
+@Keep
 @Serializable
 data class BatteryInfo(
     val status: FeatureField<BatteryStatus>,

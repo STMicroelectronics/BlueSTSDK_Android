@@ -7,10 +7,12 @@
  */
 package com.st.blue_sdk.models
 
+import androidx.annotation.Keep
 import com.st.blue_sdk.board_catalog.models.SensorType
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+@Keep
 @Serializable
 data class SubSensorDescriptor(
     val id: Int,
@@ -24,6 +26,7 @@ data class SubSensorDescriptor(
     val samplesPerTs: SamplesPerTs
 )
 
+@Keep
 @Serializable
 data class SamplesPerTs(
     val min: Int,

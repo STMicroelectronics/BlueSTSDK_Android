@@ -3,12 +3,14 @@
 package com.st.blue_sdk.board_catalog.models
 
 
+import androidx.annotation.Keep
 import com.st.blue_sdk.board_catalog.api.serializers.BoardFotaTypeSerializer
 import com.st.blue_sdk.board_catalog.api.serializers.BootLoaderTypeSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.UseSerializers
 
+@Keep
 @Serializable
 data class FotaDetails(
     @SerialName("partial_fota")

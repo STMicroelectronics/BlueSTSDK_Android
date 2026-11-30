@@ -7,12 +7,14 @@
  */
 package com.st.blue_sdk.features.extended.ext_configuration.request
 
+import androidx.annotation.Keep
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 
 @JvmInline
 value class CommandName(val value: String)
 
+@Keep
 @Serializable
 class ExtConfigCommands private constructor(
     val command: String,

@@ -7,11 +7,13 @@
  */
 package com.st.blue_sdk.features.extended.fitness_activity
 
+import androidx.annotation.Keep
 import com.st.blue_sdk.features.FeatureField
 import com.st.blue_sdk.logger.Loggable
 import kotlinx.serialization.Serializable
 import kotlin.experimental.and
 
+@Keep
 @Serializable
 data class FitnessActivityInfo(
     val activity: FeatureField<FitnessActivityType>,

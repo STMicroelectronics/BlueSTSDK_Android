@@ -7,9 +7,11 @@
  */
 package com.st.blue_sdk.features.sensor_fusion
 
+import androidx.annotation.Keep
 import kotlinx.serialization.Serializable
 import kotlin.math.sqrt
 
+@Keep
 @Serializable
 data class Quaternion(
     val timeStamp: Long,

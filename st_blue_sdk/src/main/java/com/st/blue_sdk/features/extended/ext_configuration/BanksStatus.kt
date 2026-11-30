@@ -7,8 +7,10 @@
  */
 package com.st.blue_sdk.features.extended.ext_configuration
 
+import androidx.annotation.Keep
 import kotlinx.serialization.Serializable
 
+@Keep
 @Serializable
 data class BanksStatus(
     val currentBank: Int,

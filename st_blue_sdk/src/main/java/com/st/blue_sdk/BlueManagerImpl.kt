@@ -738,6 +738,10 @@ class BlueManagerImpl @Inject constructor(
         return catalog.getSensorAdapter(uniqueId = uniqueId)
     }
 
+    override suspend fun getAllSensorAdapter(): List<Sensor> {
+        return catalog.getAllSensorAdapter()
+    }
+
     override suspend fun getBleCharacteristics(): List<BleCharacteristic> {
         return catalog.getBleCharacteristics()
     }

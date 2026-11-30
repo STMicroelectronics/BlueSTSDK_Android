@@ -7,9 +7,11 @@
  */
 package com.st.blue_sdk.features.extended.hs_datalog_config.model
 
+import androidx.annotation.Keep
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+@Keep
 @Serializable
 data class Sensor(
     @SerialName("id") val id: Int,
@@ -27,5 +29,13 @@ data class Sensor(
         if (id != other.id) return false
 
         return true
+    }
+
+    override fun hashCode(): Int {
+        var result = id
+        result = 31 * result + name.hashCode()
+        result = 31 * result + sensorDescriptor.hashCode()
+        result = 31 * result + sensorStatus.hashCode()
+        return result
     }
 }

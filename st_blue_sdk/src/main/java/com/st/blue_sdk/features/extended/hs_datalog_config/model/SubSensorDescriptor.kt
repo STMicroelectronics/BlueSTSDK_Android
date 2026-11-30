@@ -7,10 +7,12 @@
  */
 package com.st.blue_sdk.features.extended.hs_datalog_config.model
 
+import androidx.annotation.Keep
 import com.st.blue_sdk.board_catalog.models.SensorType
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+@Keep
 @Serializable
 data class SubSensorDescriptor(
     @SerialName("id") val id: Int,

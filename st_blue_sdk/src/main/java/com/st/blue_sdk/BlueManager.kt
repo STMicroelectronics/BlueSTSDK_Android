@@ -139,6 +139,8 @@ interface BlueManager {
 
     suspend fun getSensorAdapter(uniqueId: Int): Sensor?
 
+    suspend fun getAllSensorAdapter(): List<Sensor>
+
     suspend fun getBleCharacteristics(): List<BleCharacteristic>
 
     suspend fun upgradeFw(nodeId: String): FwConsole?

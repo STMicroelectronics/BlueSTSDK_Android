@@ -8,6 +8,7 @@
  */
 package com.st.blue_sdk.features.activity
 
+import androidx.annotation.Keep
 import com.st.blue_sdk.board_catalog.api.serializers.DateSerializer
 import com.st.blue_sdk.features.FeatureField
 import com.st.blue_sdk.logger.Loggable
@@ -16,6 +17,7 @@ import kotlinx.serialization.UseSerializers
 import java.util.*
 import kotlin.experimental.and
 
+@Keep
 @Serializable
 data class ActivityInfo(
     val activity: FeatureField<ActivityType>,

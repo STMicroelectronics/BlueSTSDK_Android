@@ -7,12 +7,14 @@
  */
 package com.st.blue_sdk.features.extended.audio.opus
 
+import androidx.annotation.Keep
 import com.st.blue_sdk.features.FeatureField
 import com.st.blue_sdk.features.extended.audio.opus.AudioOpusConfFeature.Companion.BV_OPUS_CONF_CMD
 import com.st.blue_sdk.features.extended.audio.opus.AudioOpusConfFeature.Companion.BV_OPUS_CONTROL
 import com.st.blue_sdk.logger.Loggable
 import kotlinx.serialization.Serializable
 
+@Keep
 @Serializable
 data class AudioOpusConf(
     val cmd: FeatureField<Byte?>,

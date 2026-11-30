@@ -7,10 +7,12 @@
  */
 package com.st.blue_sdk.features.extended.motor_time_param
 
+import androidx.annotation.Keep
 import com.st.blue_sdk.features.FeatureField
 import com.st.blue_sdk.logger.Loggable
 import kotlinx.serialization.Serializable
 
+@Keep
 @Serializable
 class MotorTimeParameterInfo(
     val accPeakX: FeatureField<Float>,

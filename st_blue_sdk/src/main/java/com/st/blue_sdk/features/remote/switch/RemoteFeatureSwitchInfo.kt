@@ -7,10 +7,12 @@
  */
 package com.st.blue_sdk.features.remote.switch
 
+import androidx.annotation.Keep
 import com.st.blue_sdk.features.FeatureField
 import com.st.blue_sdk.logger.Loggable
 import kotlinx.serialization.Serializable
 
+@Keep
 @Serializable
 class RemoteFeatureSwitchInfo(
     val remoteNodeId: FeatureField<Int>,

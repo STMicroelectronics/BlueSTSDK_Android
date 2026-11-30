@@ -7,10 +7,12 @@
  */
 package com.st.blue_sdk.features.extended.registers_feature
 
+import androidx.annotation.Keep
 import com.st.blue_sdk.features.FeatureField
 import com.st.blue_sdk.logger.Loggable
 import kotlinx.serialization.Serializable
 
+@Keep
 @Serializable
 data class RegistersFeatureInfo(
     val registers: List<FeatureField<Short>>,

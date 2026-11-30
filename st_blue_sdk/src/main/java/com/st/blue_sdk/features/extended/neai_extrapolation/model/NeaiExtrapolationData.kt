@@ -1,5 +1,6 @@
 
 package com.st.blue_sdk.features.extended.neai_extrapolation.model
+import androidx.annotation.Keep
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -10,6 +11,7 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlin.experimental.and
 
+@Keep
 @Serializable
 data class NeaiExtrapolationData(
     @SerialName("phase")
